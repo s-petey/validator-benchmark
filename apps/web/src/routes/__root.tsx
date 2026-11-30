@@ -19,7 +19,6 @@ function RootComponent() {
         <Outlet />
 
         {import.meta.env.DEV && (
-          // biome-ignore lint/correctness/useUniqueElementIds: Stupid rule...
           <div id="tanstack_devtools">
             <TanStackDevtools
               plugins={[

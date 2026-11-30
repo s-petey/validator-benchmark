@@ -23,24 +23,46 @@ Two variants were checked:
 All the benchmarks were done on a 2023 MacBook Pro with the Apple M3 Chip using Node 20.10.0 and a tool made by Paolo Insogna, [Cronometro](https://www.npmjs.com/package/cronometro/v/1.2.0).
 The implementation can be found in the [GitHub repository](https://github.com/mikolajkalwa/nodejs-validator-benchmark).
 
+### Shared benchmark runner
+
+We evaluated alternatives and kept [TinyBench](https://github.com/tinylibs/tinybench) because it best fits the needs of both the browser worker and the Node history CLI.
+
 ### Running locally
 
 This package uses [TurboRepo](https://turbo.build/repo/docs) as a helper to run commands. To run commands with caching use `pnpm turbo MY_COMMAND` example would be `pnpm turbo check`. You should see it run the build first as it is dependent on that then run the tests. If you execute the same command without any code changes it should say "FULL TURBO" as no changes have happened.
+
+The pnpm workspace requires releases to be at least two days old, including transitive dependencies. Dependabot uses the same two-day cooldown for npm updates.
+
+### Git hooks
+
+After `pnpm install`, enable the shared hooks for your clone with `git config --local core.hooksPath .githooks`. Before each commit, the pre-commit hook runs `pnpm format:staged` (Biome checks the working-tree copies of staged files) and `pnpm check:types` (Turbo checks the web app, benchmark package, and worker).
+
+Before each push, the pre-push hook runs `pnpm knip` from the repo root and blocks the push if the check fails. Knip checks the working tree for unused files and dependencies across all workspaces. The GitHub pull request workflow runs the same check.
+
+### Benchmark history and release alerts
+
+The web app's **History** page reads versioned results committed under [`apps/web/src/data/history`](apps/web/src/data/history). For every PR from a branch in this repo targeting `main`, including Dependabot PRs, the Benchmark History workflow runs only installed validator versions that haven't been recorded yet and adds the results to that PR. Merge once to land the changes and their history together. For PRs from external forks, run the local command and include the results in the PR.
+
+To record results locally, run `pnpm bench:history`. Use `pnpm bench:history --packages zod zod3` to select dependency keys, `--new-versions-only` to skip all recorded versions, or `--force` to record another run. Locally generated metrics can differ from those produced on GitHub-hosted runners.
+
+Dependabot is configured to propose npm upgrades monthly. The Validator Major Releases workflow checks npm's `latest` tag every Monday at 08:24 UTC and only files alerts; Dependabot is the only automation that proposes package upgrades. The workflow assigns the repository owner by default; set the Actions variable `VALIDATOR_UPDATE_ASSIGNEE` to use a different GitHub login. Run it manually from Actions on `main`; scheduled workflows on forks may need to be enabled in Actions. To preview release alerts locally without creating issues, run `pnpm --filter @locals/bench build` followed by `pnpm --filter @locals/bench check:validator-majors`.
+
+The combined `release:<npm-package>@<major>` label, such as `release:effect@4`, identifies a stable major release. Automation adds it to matching upgrade PRs and alert issues. A matching issue (open or closed) or an open upgrade PR suppresses a new weekly alert. If a PR targets a release already tracked by an earlier open PR, the benchmark workflow flags the duplicate and skips publishing results to it. It does not close PRs. Minor and patch bumps within an already benchmarked major don't get this label. Leave the label in place to keep the release tracked even if the issue or PR title changes.
 
 ### Tested object
 
 ```js
 export const user = {
   name: {
-    first: 'John',
-    last: 'Doe',
+    first: "John",
+    last: "Doe",
   },
   login: {
-    email: 'john.doe@example.com',
-    password: 'dcJERRB28hApdfX3puKHkNaEp2KxMa',
+    email: "john.doe@example.com",
+    password: "dcJERRB28hApdfX3puKHkNaEp2KxMa",
   },
-  organization_id: 'e923adb7-67e4-428e-98b5-0799c6e93c6f',
-  requested_at: '2023-11-18T19:05:46.760Z',
+  organization_id: "e923adb7-67e4-428e-98b5-0799c6e93c6f",
+  requested_at: "2023-11-18T19:05:46.760Z",
 };
 ```
 

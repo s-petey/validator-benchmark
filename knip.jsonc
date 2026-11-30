@@ -1,0 +1,16 @@
+{
+  "workspaces": {
+    ".": {},
+    "packages/bench": {
+      "entry": [
+        // Analyze the source entry points for commands that run compiled JavaScript.
+        "src/bench-single-object/comprehensive-validation.benchmark.ts",
+        "src/bench-single-object/types-only-validation.benchmark.ts",
+        "src/bench-many-objects/comprehensive-validation.benchmark.ts",
+        "src/bench-many-objects/types-only-validation.benchmark.ts",
+        "src/check-validator-majors.ts",
+        "src/run-cli.ts"
+      ]
+    }
+  }
+}

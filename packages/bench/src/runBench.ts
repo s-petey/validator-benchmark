@@ -21,12 +21,6 @@ export async function runBench(
     time,
     iterations,
     name: "Validator Benchmarks",
-    setup: (_task, mode) => {
-      // Run the garbage collector before warmup at each cycle
-      if (mode === "warmup" && typeof globalThis.gc === "function") {
-        globalThis.gc();
-      }
-    },
     teardown: (task, mode) => {
       if (mode !== "warmup" && task !== undefined) {
         setProgress(task.name);

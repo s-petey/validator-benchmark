@@ -1,16 +1,18 @@
 {
   "name": "@locals/bench-worker",
   "type": "module",
+  "scripts": {
+    "check:types": "tsc --noEmit"
+  },
   "exports": {
     "./comlinkWorker": "./src/comlinkWorker.ts"
   },
   "dependencies": {
     "@locals/bench": "workspace:*",
-    "comlink": "^4.4.2",
-    "effect": "^3.17.14",
-    "effect4": "npm:effect@4.0.0-beta.102",
-    "tinybench": "^5.0.1",
-    "zod": "^4.1.11"
+    "comlink": "^4.4.2"
+  },
+  "devDependencies": {
+    "typescript": "catalog:toolchain"
   },
   "packageManager": "pnpm@9.12.2"
 }

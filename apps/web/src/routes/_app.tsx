@@ -17,7 +17,6 @@ function RouteComponent() {
   return (
     <>
       <head>
-        {/* biome-ignore lint/correctness/useUniqueElementIds: Stupid rule */}
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: Our own HTML */}
         <style id="tanstack-highlight-theme" dangerouslySetInnerHTML={{ __html: HIGHLIGHT_THEME_CSS }} />
       </head>

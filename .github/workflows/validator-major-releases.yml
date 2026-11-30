@@ -1,0 +1,38 @@
+name: Validator Major Releases
+
+on:
+  schedule:
+    - cron: "24 8 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: validator-major-releases
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter @locals/bench build
+
+      - name: Check npm and file issues for new majors
+        run: pnpm --filter @locals/bench check:validator-majors --create-issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALIDATOR_UPDATE_ASSIGNEE: ${{ vars.VALIDATOR_UPDATE_ASSIGNEE || github.repository_owner }}
