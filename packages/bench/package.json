@@ -9,7 +9,8 @@
     "bench:single:types": "node dist/bench-single-object/types-only-validation.benchmark.js",
     "bench:many": "node dist/bench-many-objects/comprehensive-validation.benchmark.js",
     "bench:many:types": "node dist/bench-many-objects/types-only-validation.benchmark.js",
-    "bench:history": "node dist/src/run-cli.js"
+    "bench:history": "node dist/src/run-cli.js",
+    "check:validator-majors": "node dist/src/check-validator-majors.js"
   },
   "exports": {
     "./*": "./src/schemas/*.ts",

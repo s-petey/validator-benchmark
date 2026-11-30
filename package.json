@@ -6,7 +6,7 @@
     "format": "biome check",
     "format:fix": "biome check --write",
     "dev": "turbo dev",
-    "bench:history": "turbo run bench:history --"
+    "bench:history": "turbo run bench:history --filter=@locals/bench --"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.4",

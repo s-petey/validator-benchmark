@@ -27,6 +27,16 @@ The implementation can be found in the [GitHub repository](https://github.com/mi
 
 This package uses [TurboRepo](https://turbo.build/repo/docs) as a helper to run commands. To run commands with caching use `pnpm turbo MY_COMMAND` example would be `pnpm turbo check`. You should see it run the build first as it is dependent on that then run the tests. If you execute the same command without any code changes it should say "FULL TURBO" as no changes have happened.
 
+### Benchmark history and release alerts
+
+The web app's **History** page reads versioned results committed under [`apps/web/src/data/history`](apps/web/src/data/history). For every PR from a branch in this repo targeting `main`, including Dependabot PRs, the Benchmark History workflow runs only installed validator versions that haven't been recorded yet and adds the results to that PR. Merge once to land the changes and their history together. For PRs from external forks, run the local command and include the results in the PR.
+
+To record results locally, run `pnpm bench:history`. Use `pnpm bench:history --packages zod zod3` to select dependency keys, `--new-versions-only` to skip all recorded versions, or `--force` to record another run. Locally generated metrics can differ from those produced on GitHub-hosted runners.
+
+Dependabot is configured to propose npm upgrades monthly. The Validator Major Releases workflow checks npm's `latest` tag every Monday at 08:24 UTC and only files alerts; Dependabot is the only automation that proposes package upgrades. The workflow assigns the repository owner by default; set the Actions variable `VALIDATOR_UPDATE_ASSIGNEE` to use a different GitHub login. Run it manually from Actions on `main`; scheduled workflows on forks may need to be enabled in Actions. To preview release alerts locally without creating issues, run `pnpm --filter @locals/bench build` followed by `pnpm --filter @locals/bench check:validator-majors`.
+
+The combined `release:<npm-package>@<major>` label, such as `release:effect@4`, identifies a stable major release. Automation adds it to matching upgrade PRs and alert issues. A matching issue (open or closed) or an open upgrade PR suppresses a new weekly alert. If a PR targets a release already tracked by an earlier open PR, the benchmark workflow flags the duplicate and skips publishing results to it. It does not close PRs. Minor and patch bumps within an already benchmarked major don't get this label. Leave the label in place to keep the release tracked even if the issue or PR title changes.
+
 ### Tested object
 
 ```js
