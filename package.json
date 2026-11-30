@@ -6,11 +6,13 @@
     "format": "biome check",
     "format:fix": "biome check --write",
     "format:staged": "biome check --staged --vcs-enabled=true --vcs-client-kind=git --no-errors-on-unmatched",
+    "knip": "knip --include files,dependencies",
     "dev": "turbo dev",
     "bench:history": "turbo run bench:history --filter=@locals/bench --"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:toolchain",
+    "knip": "catalog:toolchain",
     "turbo": "catalog:toolchain"
   },
   "packageManager": "pnpm@11.17.0",

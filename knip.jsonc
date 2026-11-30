@@ -1,0 +1,28 @@
+{
+  "workspaces": {
+    ".": {},
+    "apps/web": {
+      // Existing unused dependency to review separately.
+      "ignoreDependencies": ["@tanstack/router-devtools"]
+    },
+    "packages/bench-worker": {
+      // Existing unused dependencies to review separately.
+      "ignoreDependencies": ["effect", "effect4", "zod"]
+    },
+    "packages/bench": {
+      "entry": [
+        // Analyze the source entry points for commands that run compiled JavaScript.
+        "src/bench-single-object/comprehensive-validation.benchmark.ts",
+        "src/bench-single-object/types-only-validation.benchmark.ts",
+        "src/bench-many-objects/comprehensive-validation.benchmark.ts",
+        "src/bench-many-objects/types-only-validation.benchmark.ts",
+        "src/check-validator-majors.ts",
+        "src/run-cli.ts",
+        // Standalone fixture generator; prints new benchmark input as JSON.
+        "src/generate-users.ts"
+      ],
+      // Existing duplicate of the root Turbo dependency to review separately.
+      "ignoreDependencies": ["turbo"]
+    }
+  }
+}
