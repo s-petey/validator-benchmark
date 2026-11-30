@@ -1,5 +1,4 @@
 import { z } from "zod/v4";
-// import type { DetailsUser, User } from '../generate-users.js';
 
 export const baseSchema = z.object({
   name: z.object({

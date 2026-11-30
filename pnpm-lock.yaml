@@ -157,9 +157,6 @@ importers:
         specifier: npm:zod@3.25.76
         version: zod@3.25.76
     devDependencies:
-      '@faker-js/faker':
-        specifier: 10.0.0
-        version: 10.0.0
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -584,10 +581,6 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
-
-  '@faker-js/faker@10.0.0':
-    resolution: {integrity: sha512-UollFEUkVXutsaP+Vndjxar40Gs5JL2HeLcl8xO1QAjJgOdhc3OmBFWyEylS+RddWaaBiAzH+5/17PLQJwDiLw==}
-    engines: {node: ^20.19.0 || ^22.13.0 || ^23.5.0 || >=24.0.0, npm: '>=10'}
 
   '@hapi/address@5.1.1':
     resolution: {integrity: sha512-A+po2d/dVoY7cYajycYI43ZbYMXukuopIsqCjh5QzsBCipDtdofHntljDlpccMjIfTy6UOkg+5KPriwYch2bXA==}
@@ -2645,8 +2638,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.10':
     optional: true
-
-  '@faker-js/faker@10.0.0': {}
 
   '@hapi/address@5.1.1':
     dependencies:
