@@ -10,7 +10,7 @@
     "bench:history": "turbo run bench:history --filter=@locals/bench --"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.2.4",
+    "@biomejs/biome": "catalog:toolchain",
     "turbo": "catalog:toolchain"
   },
   "packageManager": "pnpm@11.17.0",

@@ -1,19 +1,14 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "root": true,
   "files": {
     "ignoreUnknown": true,
-    "includes": [
-      "**",
-      "!{apps,packages}/**/node_modules/**/*",
-      "!{apps,packages}/**/dist/**/*",
-      "!{apps,packages}/**/.turbo/**/*"
-    ]
+    "includes": ["**", "!!**/dist", "!!**/dist-ssr", "!!**/.turbo", "!!results"]
   },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "preset": "recommended"
     }
   },
   "formatter": {

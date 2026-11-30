@@ -739,7 +739,6 @@ function ThroughputSlide({
               Time (ms)
             </label>
 
-            {/* biome-ignore lint/correctness/useUniqueElementIds: Ignoring... */}
             <input
               type="number"
               id="time"
@@ -753,7 +752,6 @@ function ThroughputSlide({
             <label htmlFor="iterations" className="font-medium" style={{ display: "block", marginBottom: "0.25rem" }}>
               Iterations
             </label>
-            {/* biome-ignore lint/correctness/useUniqueElementIds: Ignoring... */}
             <input
               id="iterations"
               type="number"
@@ -767,7 +765,6 @@ function ThroughputSlide({
             <label htmlFor="runBench" className="font-medium" style={{ display: "block", marginBottom: "0.25rem" }}>
               Run Benchmark
             </label>
-            {/* biome-ignore lint/correctness/useUniqueElementIds: Ignoring... */}
             <button
               id="runBench"
               onClick={onStartBenchmark}

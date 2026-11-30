@@ -184,7 +184,6 @@ function HomeComponent() {
                 <span className="tip"> Number of times that a task should run if even the time option is finished</span>
               </span>
             </label>
-            {/* biome-ignore lint/correctness/useUniqueElementIds: Ignoring... */}
             <input
               disabled={isPlaceholderData || status === "pending"}
               type="number"
@@ -202,7 +201,6 @@ function HomeComponent() {
                 <span className="tip">Time needed for running a benchmark task (milliseconds)</span>
               </span>
             </label>
-            {/* biome-ignore lint/correctness/useUniqueElementIds: Ignoring... */}
             <input
               disabled={isPlaceholderData || status === "pending"}
               type="number"

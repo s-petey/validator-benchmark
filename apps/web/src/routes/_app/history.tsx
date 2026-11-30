@@ -1,5 +1,5 @@
 import { type HistoryData, HistoryDataSchema, type TableResult } from "@locals/bench/bench.schemas";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_app/history")({
@@ -9,6 +9,7 @@ export const Route = createFileRoute("/_app/history")({
 type SortOption = "date-desc" | "date-asc" | "version-desc" | "version-asc" | "latency-asc" | "throughput-desc";
 
 interface RenderRun {
+  key: string;
   version: string;
   date: string;
   metrics: TableResult;
@@ -56,7 +57,8 @@ function HistoryComponent() {
 
       // 2. Flatten all versions and runs
       const runs: RenderRun[] = Object.entries(versions).flatMap(([version, versionRuns]) =>
-        versionRuns.map((run) => ({
+        versionRuns.map((run, runIndex) => ({
+          key: `${version}-${runIndex}`,
           version,
           ...run,
         })),
@@ -186,7 +188,6 @@ function HistoryComponent() {
           <label htmlFor="sort" className="fs-xs font-bold uppercase text-muted">
             Sort Runs &amp; Cards By
           </label>
-          {/* biome-ignore lint/correctness/useUniqueElementIds: Ignoring... */}
           <select id="sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as SortOption)}>
             <option value="date-desc">Date: Newest First</option>
             <option value="date-asc">Date: Oldest First</option>
@@ -221,8 +222,8 @@ function HistoryComponent() {
                       </tr>
                     </thead>
                     <tbody>
-                      {runs.map((run, idx) => (
-                        <tr key={`${run.version}-${idx}`}>
+                      {runs.map((run) => (
+                        <tr key={run.key}>
                           <td className="font-bold">{run.version}</td>
                           <td className="text-muted">{new Date(run.date).toLocaleString()}</td>
                           <td style={{ color: "var(--green)" }}>{run.metrics["Latency med (ns)"]}</td>
