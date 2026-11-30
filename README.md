@@ -27,6 +27,10 @@ The implementation can be found in the [GitHub repository](https://github.com/mi
 
 This package uses [TurboRepo](https://turbo.build/repo/docs) as a helper to run commands. To run commands with caching use `pnpm turbo MY_COMMAND` example would be `pnpm turbo check`. You should see it run the build first as it is dependent on that then run the tests. If you execute the same command without any code changes it should say "FULL TURBO" as no changes have happened.
 
+### Pre-commit checks
+
+After `pnpm install`, enable the shared hook for your clone with `git config --local core.hooksPath .githooks`. Before each commit it runs `pnpm format:staged` (Biome checks the working-tree copies of staged files) and `pnpm check:types` (Turbo checks the web app, benchmark package, and worker).
+
 ### Benchmark history and release alerts
 
 The web app's **History** page reads versioned results committed under [`apps/web/src/data/history`](apps/web/src/data/history). For every PR from a branch in this repo targeting `main`, including Dependabot PRs, the Benchmark History workflow runs only installed validator versions that haven't been recorded yet and adds the results to that PR. Merge once to land the changes and their history together. For PRs from external forks, run the local command and include the results in the PR.

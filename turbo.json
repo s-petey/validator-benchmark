@@ -9,6 +9,10 @@
     },
     "format": {},
     "format:fix": {},
+    "check:types": {
+      "dependsOn": ["^check:types"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.json"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

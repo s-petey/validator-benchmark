@@ -5,6 +5,7 @@
     "check:types": "turbo check:types",
     "format": "biome check",
     "format:fix": "biome check --write",
+    "format:staged": "biome check --staged --vcs-enabled=true --vcs-client-kind=git --no-errors-on-unmatched",
     "dev": "turbo dev",
     "bench:history": "turbo run bench:history --filter=@locals/bench --"
   },

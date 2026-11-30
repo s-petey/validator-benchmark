@@ -4,6 +4,7 @@
   "author": "Mikołaj Kalwa",
   "scripts": {
     "build": "tsc",
+    "check:types": "tsc --noEmit",
     "test": "vitest",
     "bench:single": "node dist/bench-single-object/comprehensive-validation.benchmark.js",
     "bench:single:types": "node dist/bench-single-object/types-only-validation.benchmark.js",
