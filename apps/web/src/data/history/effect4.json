@@ -1,0 +1,17 @@
+{
+  "effect4": {
+    "4.0.0-beta.102": [
+      {
+        "date": "2026-11-30T19:34:06.958Z",
+        "metrics": {
+          "Task name": "effectV4",
+          "Latency avg (ns)": "4964.8 ± 0.48%",
+          "Latency med (ns)": "4677.0 ± 110.00",
+          "Throughput avg (ops/s)": "208736 ± 0.06%",
+          "Throughput med (ops/s)": "213812 ± 5150",
+          "Samples": 100709
+        }
+      }
+    ]
+  }
+}
