@@ -22,15 +22,15 @@ jobs:
       release-labels: ${{ steps.releases.outputs.labels }}
     steps:
       # Only this read-only job checks out and runs code from the PR.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
 
@@ -63,7 +63,7 @@ jobs:
               cp "$file" "$output/"
             done
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         id: upload
         with:
           name: benchmark-history
@@ -79,14 +79,14 @@ jobs:
       pull-requests: write
     steps:
       # Treat the artifact as data. This job never checks out the PR or executes its code.
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: needs.benchmark.outputs.artifact-id != ''
         with:
           name: benchmark-history
           path: ${{ runner.temp }}/benchmark-history
 
       - name: Label the upgrade and commit history to the PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           RELEASE_LABELS: ${{ needs.benchmark.outputs.release-labels }}
           HISTORY_ARTIFACT_ID: ${{ needs.benchmark.outputs.artifact-id }}
