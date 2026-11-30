@@ -23,9 +23,15 @@ Two variants were checked:
 All the benchmarks were done on a 2023 MacBook Pro with the Apple M3 Chip using Node 20.10.0 and a tool made by Paolo Insogna, [Cronometro](https://www.npmjs.com/package/cronometro/v/1.2.0).
 The implementation can be found in the [GitHub repository](https://github.com/mikolajkalwa/nodejs-validator-benchmark).
 
+### Shared benchmark runner
+
+We evaluated alternatives and kept [TinyBench](https://github.com/tinylibs/tinybench) because it best fits the needs of both the browser worker and the Node history CLI.
+
 ### Running locally
 
 This package uses [TurboRepo](https://turbo.build/repo/docs) as a helper to run commands. To run commands with caching use `pnpm turbo MY_COMMAND` example would be `pnpm turbo check`. You should see it run the build first as it is dependent on that then run the tests. If you execute the same command without any code changes it should say "FULL TURBO" as no changes have happened.
+
+The pnpm workspace requires releases to be at least two days old, including transitive dependencies. Dependabot uses the same two-day cooldown for npm updates.
 
 ### Git hooks
 

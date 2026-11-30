@@ -139,8 +139,8 @@ importers:
         specifier: 1.12.1
         version: 1.12.1
       tinybench:
-        specifier: ^5.0.1
-        version: 5.0.1
+        specifier: ^6.2.5
+        version: 6.2.5
       valibot:
         specifier: 1.1.0
         version: 1.1.0(typescript@7.0.2)
@@ -2007,8 +2007,8 @@ packages:
   tinybench@2.9.0:
     resolution: {integrity: sha512-0+DUvqWMValLmha6lr4kD8iAMK1HzV0/aKnCtWb9v9641TnP/MFb7Pc2bxoxQjTXAErryXVgUOfv2YqNllqGeg==}
 
-  tinybench@5.0.1:
-    resolution: {integrity: sha512-aNVgWQZY4veCZLQJRftDA1X9OoLUIjDWNfC90nledkX7Lx205IpSEFYnsu4slyofoPGpJ+NIQj+BNSt4U5edMg==}
+  tinybench@6.2.5:
+    resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
     engines: {node: '>=20.0.0'}
 
   tinyexec@0.3.2:
@@ -3931,7 +3931,7 @@ snapshots:
 
   tinybench@2.9.0: {}
 
-  tinybench@5.0.1: {}
+  tinybench@6.2.5: {}
 
   tinyexec@0.3.2: {}
 
