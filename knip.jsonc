@@ -1,14 +1,6 @@
 {
   "workspaces": {
     ".": {},
-    "apps/web": {
-      // Existing unused dependency to review separately.
-      "ignoreDependencies": ["@tanstack/router-devtools"]
-    },
-    "packages/bench-worker": {
-      // Existing unused dependencies to review separately.
-      "ignoreDependencies": ["effect", "effect4", "zod"]
-    },
     "packages/bench": {
       "entry": [
         // Analyze the source entry points for commands that run compiled JavaScript.

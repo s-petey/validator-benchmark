@@ -20,7 +20,6 @@
     "@tanstack/react-router": "^1.131.50",
     "@tanstack/react-router-devtools": "^1.131.50",
     "@tanstack/react-table": "^8.21.3",
-    "@tanstack/router-devtools": "^1.131.50",
     "@tanstack/router-plugin": "^1.131.50",
     "comlink": "^4.4.2",
     "react": "^19.1.1",
