@@ -10,9 +10,7 @@
         "src/bench-many-objects/types-only-validation.benchmark.ts",
         "src/check-validator-majors.ts",
         "src/run-cli.ts"
-      ],
-      // Existing duplicate of the root Turbo dependency to review separately.
-      "ignoreDependencies": ["turbo"]
+      ]
     }
   }
 }

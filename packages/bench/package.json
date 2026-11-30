@@ -20,7 +20,6 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@types/validator": "^13.15.3",
-    "turbo": "catalog:toolchain",
     "typescript": "catalog:toolchain",
     "vitest": "^3.2.4"
   },
