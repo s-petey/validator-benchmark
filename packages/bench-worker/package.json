@@ -16,7 +16,7 @@
     "zod": "^4.1.11"
   },
   "devDependencies": {
-    "typescript": "^5.9.2"
+    "typescript": "catalog:toolchain"
   },
   "packageManager": "pnpm@9.12.2"
 }
