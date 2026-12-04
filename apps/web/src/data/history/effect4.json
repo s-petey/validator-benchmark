@@ -12,6 +12,19 @@
           "Samples": 100709
         }
       }
+    ],
+    "4.1.7": [
+      {
+        "date": "2026-12-04T22:02:13.975Z",
+        "metrics": {
+          "Task name": "effectV4",
+          "Latency avg (ns)": "649.24 ± 0.76%",
+          "Latency med (ns)": "583.00 ± 41.00",
+          "Throughput avg (ops/s)": "1683626 ± 0.04%",
+          "Throughput med (ops/s)": "1715266 ± 115266",
+          "Samples": 770132
+        }
+      }
     ]
   }
 }

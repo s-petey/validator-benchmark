@@ -30,12 +30,12 @@ export const baseSchema = Schema.Struct({
 
 export const detailsSchema = Schema.Struct({
   name: Schema.Struct({
-    first: Schema.String.pipe(Schema.check(Schema.isLengthBetween(1, 999))),
-    last: Schema.String.pipe(Schema.check(Schema.isLengthBetween(1, 999))),
+    first: Schema.String.pipe(Schema.check(Schema.isBetweenLength(1, 999))),
+    last: Schema.String.pipe(Schema.check(Schema.isBetweenLength(1, 999))),
   }),
   login: Schema.Struct({
     email: emailSchema,
-    password: Schema.String.pipe(Schema.check(Schema.isLengthBetween(12, 50))),
+    password: Schema.String.pipe(Schema.check(Schema.isBetweenLength(12, 50))),
   }),
   organization_id: Schema.String.pipe(Schema.check(Schema.isUUID())),
   requested_at: Schema.DateFromString,
