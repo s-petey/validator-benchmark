@@ -1,7 +1,7 @@
 name: Benchmark History
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
 
@@ -72,6 +72,7 @@ jobs:
 
   publish:
     needs: benchmark
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: write
