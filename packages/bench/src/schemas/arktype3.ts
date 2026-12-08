@@ -1,5 +1,7 @@
 import { type } from "arktype";
 
+// Benchmarks arktype without precompiling; arktype3aot.ts is the precompiled variant.
+// @ark-runtime
 export const baseSchema = type({
   name: {
     first: "string",
@@ -13,6 +15,7 @@ export const baseSchema = type({
   requested_at: "string",
 });
 
+// @ark-runtime
 export const detailsSchema = type({
   name: {
     first: "0 < string <= 999",

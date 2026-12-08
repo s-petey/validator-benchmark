@@ -8,6 +8,7 @@ import { writeReport } from "../fileWriter.js";
 import * as ajv from "../schemas/ajv.js";
 import * as arktype from "../schemas/arktype.js";
 import * as arktypeV3 from "../schemas/arktype3.js";
+import * as arktypeV3Aot from "../schemas/arktype3aot.js";
 import * as arri from "../schemas/arri.js";
 import * as effect from "../schemas/effectSchema.js";
 import * as effectV4 from "../schemas/effectSchema4.js";
@@ -48,6 +49,9 @@ cronometro(
     },
     arktype: () => {
       arktypeV3.detailsSchema(user);
+    },
+    arktypeAot: () => {
+      arktypeV3Aot.detailsSchema(user);
     },
     typebox: () => {
       Value.Parse(typebox.detailsSchema, user);

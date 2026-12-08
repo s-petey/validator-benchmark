@@ -11,6 +11,7 @@ import { user } from "./bench-single-object/user.js";
 import * as ajv from "./schemas/ajv.js";
 import * as arktype from "./schemas/arktype.js";
 import * as arktypeV3 from "./schemas/arktype3.js";
+import * as arktypeV3Aot from "./schemas/arktype3aot.js";
 import * as arri from "./schemas/arri.js";
 import * as effect from "./schemas/effectSchema.js";
 import * as effectV4 from "./schemas/effectSchema4.js";
@@ -101,6 +102,15 @@ describe("Single object bench, check if object pass the validation", () => {
     });
     test("details", () => {
       expect(!(arktypeV3.detailsSchema(user) instanceof ArkErrorsV3)).toBe(true);
+    });
+  });
+
+  describe("arktypeAot", () => {
+    test("base", () => {
+      expect(!(arktypeV3Aot.baseSchema(user) instanceof ArkErrorsV3)).toBe(true);
+    });
+    test("details", () => {
+      expect(!(arktypeV3Aot.detailsSchema(user) instanceof ArkErrorsV3)).toBe(true);
     });
   });
 
@@ -232,6 +242,19 @@ describe("Many objects bench, check if all objects pass the validation", () => {
       expect(users.map((user) => arktypeV3.detailsSchema(user) instanceof ArkErrorsV3).every((result) => !result)).toBe(
         true,
       );
+    });
+  });
+
+  describe("arktypeAot", () => {
+    test("base", () => {
+      expect(users.map((user) => arktypeV3Aot.baseSchema(user) instanceof ArkErrorsV3).every((result) => !result)).toBe(
+        true,
+      );
+    });
+    test("details", () => {
+      expect(
+        users.map((user) => arktypeV3Aot.detailsSchema(user) instanceof ArkErrorsV3).every((result) => !result),
+      ).toBe(true);
     });
   });
 
