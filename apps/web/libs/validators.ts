@@ -1,5 +1,6 @@
 import ajvRaw from "@locals/bench/ajv?raw";
-import arktypeRaw from "@locals/bench/arktype?raw";
+import arktypeV2Raw from "@locals/bench/arktype?raw";
+import arktypeRaw from "@locals/bench/arktype3?raw";
 import arriRaw from "@locals/bench/arri?raw";
 import type { validatorNames } from "@locals/bench/benchmarks";
 import effectRaw from "@locals/bench/effectSchema?raw";
@@ -29,6 +30,7 @@ function getDetailsSection(code: string): string {
 export const validatorActualDetailCode = {
   ajv: getDetailsSection(ajvRaw),
   arktype: getDetailsSection(arktypeRaw),
+  arktypev2: getDetailsSection(arktypeV2Raw),
   arri: getDetailsSection(arriRaw),
   effect: getDetailsSection(effectRaw),
   effectv4: getDetailsSection(effectV4Raw),

@@ -7,6 +7,7 @@ import { parse } from "valibot";
 import { writeReport } from "../fileWriter.js";
 import * as ajv from "../schemas/ajv.js";
 import * as arktype from "../schemas/arktype.js";
+import * as arktypeV3 from "../schemas/arktype3.js";
 import * as arri from "../schemas/arri.js";
 import * as effect from "../schemas/effectSchema.js";
 import * as effectV4 from "../schemas/effectSchema4.js";
@@ -56,9 +57,14 @@ cronometro(
         zod4.detailsSchema.safeParse(user);
       });
     },
-    arktype: () => {
+    arktypeV2: () => {
       users.forEach((user) => {
         arktype.detailsSchema(user);
+      });
+    },
+    arktype: () => {
+      users.forEach((user) => {
+        arktypeV3.detailsSchema(user);
       });
     },
     effect: () => {

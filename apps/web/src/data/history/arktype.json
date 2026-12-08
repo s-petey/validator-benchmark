@@ -1,15 +1,15 @@
 {
   "arktype": {
-    "2.1.22": [
+    "3.0.4": [
       {
-        "date": "2026-07-28T13:14:43.672Z",
+        "date": "2026-12-08T17:00:29.306Z",
         "metrics": {
           "Task name": "ArkType",
-          "Latency avg (ns)": "211.29 ± 0.60%",
-          "Latency med (ns)": "208.00 ± 1.00",
-          "Throughput avg (ops/s)": "4967057 ± 0.02%",
-          "Throughput med (ops/s)": "4807692 ± 23003",
-          "Samples": 2366384
+          "Latency avg (ns)": "1259.1 ± 0.43%",
+          "Latency med (ns)": "1203.0 ± 11.00",
+          "Throughput avg (ops/s)": "817860 ± 0.03%",
+          "Throughput med (ops/s)": "831255 ± 7671",
+          "Samples": 397124
         }
       }
     ]
