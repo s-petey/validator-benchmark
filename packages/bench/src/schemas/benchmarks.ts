@@ -10,6 +10,7 @@ import { user } from "../bench-single-object/user.js";
 import { detailsSchema as ajvDetailsSchema } from "../schemas/ajv.js";
 import { detailsSchema as arktypeDetailsSchema } from "../schemas/arktype.js";
 import { detailsSchema as arktypeV3DetailsSchema } from "../schemas/arktype3.js";
+import { detailsSchema as arktypeV3AotDetailsSchema } from "../schemas/arktype3aot.js";
 import { detailsSchema as arriDetailsSchema } from "../schemas/arri.js";
 import { detailsSchema as effectDetailsSchema } from "../schemas/effectSchema.js";
 import { detailsSchema as effectV4DetailsSchema } from "../schemas/effectSchema4.js";
@@ -77,6 +78,26 @@ export const validators = [
     multipleActions() {
       users.forEach((user) => {
         const result = arktypeV3DetailsSchema(user);
+        if (result instanceof typeV3.errors) {
+          throw result;
+        }
+      });
+    },
+  },
+  {
+    href: "https://arktype.io/docs/precompile",
+    name: "ArkTypeAot",
+    // Precompiled by @ark/aot, which releases in lockstep with arktype.
+    npmPackageName: "@ark/aot",
+    singleAction() {
+      const result = arktypeV3AotDetailsSchema(user);
+      if (result instanceof typeV3.errors) {
+        throw result;
+      }
+    },
+    multipleActions() {
+      users.forEach((user) => {
+        const result = arktypeV3AotDetailsSchema(user);
         if (result instanceof typeV3.errors) {
           throw result;
         }
