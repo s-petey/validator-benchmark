@@ -7,6 +7,7 @@ import { safeParse } from "valibot";
 import { writeReport } from "../fileWriter.js";
 import * as ajv from "../schemas/ajv.js";
 import * as arktype from "../schemas/arktype.js";
+import * as arktypeV3 from "../schemas/arktype3.js";
 import * as arri from "../schemas/arri.js";
 import * as effect from "../schemas/effectSchema.js";
 import * as effectV4 from "../schemas/effectSchema4.js";
@@ -42,8 +43,11 @@ cronometro(
     zod4: () => {
       zod4.baseSchema.safeParse(user);
     },
-    arktype: () => {
+    arktypeV2: () => {
       arktype.baseSchema(user);
+    },
+    arktype: () => {
+      arktypeV3.baseSchema(user);
     },
     // TODO: I don't know if this was done properly
     effect: () => {

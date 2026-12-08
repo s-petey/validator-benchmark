@@ -1,6 +1,7 @@
 import { a } from "@arrirpc/schema";
 import { Value } from "@sinclair/typebox/value";
-import { type } from "arktype";
+import { type as typeV3 } from "arktype";
+import { type } from "arktype2";
 import { Either, Schema } from "effect";
 import { Schema as SchemaV4 } from "effect4";
 import { parse } from "valibot";
@@ -8,6 +9,7 @@ import { users } from "../bench-many-objects/users.js";
 import { user } from "../bench-single-object/user.js";
 import { detailsSchema as ajvDetailsSchema } from "../schemas/ajv.js";
 import { detailsSchema as arktypeDetailsSchema } from "../schemas/arktype.js";
+import { detailsSchema as arktypeV3DetailsSchema } from "../schemas/arktype3.js";
 import { detailsSchema as arriDetailsSchema } from "../schemas/arri.js";
 import { detailsSchema as effectDetailsSchema } from "../schemas/effectSchema.js";
 import { detailsSchema as effectV4DetailsSchema } from "../schemas/effectSchema4.js";
@@ -45,8 +47,8 @@ export const validators = [
   },
   {
     href: "https://arktype.io/",
-    name: "ArkType",
-    npmPackageName: "arktype",
+    name: "ArkTypeV2",
+    npmPackageName: "arktype2",
     singleAction() {
       const result = arktypeDetailsSchema(user);
       if (result instanceof type.errors) {
@@ -57,6 +59,25 @@ export const validators = [
       users.forEach((user) => {
         const result = arktypeDetailsSchema(user);
         if (result instanceof type.errors) {
+          throw result;
+        }
+      });
+    },
+  },
+  {
+    href: "https://arktype.io/",
+    name: "ArkType",
+    npmPackageName: "arktype",
+    singleAction() {
+      const result = arktypeV3DetailsSchema(user);
+      if (result instanceof typeV3.errors) {
+        throw result;
+      }
+    },
+    multipleActions() {
+      users.forEach((user) => {
+        const result = arktypeV3DetailsSchema(user);
+        if (result instanceof typeV3.errors) {
           throw result;
         }
       });

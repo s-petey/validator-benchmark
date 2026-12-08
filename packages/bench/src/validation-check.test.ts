@@ -1,6 +1,7 @@
 import { a } from "@arrirpc/schema";
 import { Value } from "@sinclair/typebox/value";
-import { ArkErrors } from "arktype";
+import { ArkErrors as ArkErrorsV3 } from "arktype";
+import { ArkErrors } from "arktype2";
 import { Schema } from "effect";
 import { Schema as SchemaV4 } from "effect4";
 import { parse } from "valibot";
@@ -9,6 +10,7 @@ import { users } from "./bench-many-objects/users.js";
 import { user } from "./bench-single-object/user.js";
 import * as ajv from "./schemas/ajv.js";
 import * as arktype from "./schemas/arktype.js";
+import * as arktypeV3 from "./schemas/arktype3.js";
 import * as arri from "./schemas/arri.js";
 import * as effect from "./schemas/effectSchema.js";
 import * as effectV4 from "./schemas/effectSchema4.js";
@@ -84,12 +86,21 @@ describe("Single object bench, check if object pass the validation", () => {
     });
   });
 
-  describe("arktype", () => {
+  describe("arktypeV2", () => {
     test("base", () => {
       expect(!(arktype.baseSchema(user) instanceof ArkErrors)).toBe(true);
     });
     test("details", () => {
       expect(!(arktype.detailsSchema(user) instanceof ArkErrors)).toBe(true);
+    });
+  });
+
+  describe("arktype", () => {
+    test("base", () => {
+      expect(!(arktypeV3.baseSchema(user) instanceof ArkErrorsV3)).toBe(true);
+    });
+    test("details", () => {
+      expect(!(arktypeV3.detailsSchema(user) instanceof ArkErrorsV3)).toBe(true);
     });
   });
 
@@ -200,12 +211,25 @@ describe("Many objects bench, check if all objects pass the validation", () => {
     });
   });
 
-  describe("arktype", () => {
+  describe("arktypeV2", () => {
     test("base", () => {
       expect(users.map((user) => arktype.baseSchema(user) instanceof ArkErrors).every((result) => !result)).toBe(true);
     });
     test("details", () => {
       expect(users.map((user) => arktype.detailsSchema(user) instanceof ArkErrors).every((result) => !result)).toBe(
+        true,
+      );
+    });
+  });
+
+  describe("arktype", () => {
+    test("base", () => {
+      expect(users.map((user) => arktypeV3.baseSchema(user) instanceof ArkErrorsV3).every((result) => !result)).toBe(
+        true,
+      );
+    });
+    test("details", () => {
+      expect(users.map((user) => arktypeV3.detailsSchema(user) instanceof ArkErrorsV3).every((result) => !result)).toBe(
         true,
       );
     });
