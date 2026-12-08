@@ -1,0 +1,17 @@
+{
+  "arktype": {
+    "3.0.4": [
+      {
+        "date": "2026-12-08T17:00:29.306Z",
+        "metrics": {
+          "Task name": "ArkType",
+          "Latency avg (ns)": "1259.1 ± 0.43%",
+          "Latency med (ns)": "1203.0 ± 11.00",
+          "Throughput avg (ops/s)": "817860 ± 0.03%",
+          "Throughput med (ops/s)": "831255 ± 7671",
+          "Samples": 397124
+        }
+      }
+    ]
+  }
+}
