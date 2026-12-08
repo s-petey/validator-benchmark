@@ -1,0 +1,17 @@
+{
+  "@ark/aot": {
+    "3.0.4": [
+      {
+        "date": "2026-12-08T17:09:18.565Z",
+        "metrics": {
+          "Task name": "ArkTypeAot",
+          "Latency avg (ns)": "936.47 ± 0.27%",
+          "Latency med (ns)": "911.00 ± 21.00",
+          "Throughput avg (ops/s)": "1090429 ± 0.02%",
+          "Throughput med (ops/s)": "1097695 ± 24733",
+          "Samples": 533918
+        }
+      }
+    ]
+  }
+}
